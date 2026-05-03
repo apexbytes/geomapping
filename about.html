@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — GeoMapping | Geospatial Solutions Across Africa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js"></script>
+  <style>
+    /* ===== PAGE BANNER ===== */
+    .page-banner {
+      position: relative;
+      height: 400px;
+      display: flex;
+      align-items: center;
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .page-banner-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      opacity: .35;
+    }
+
+    .page-banner-ov {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(100deg, rgba(26,26,26,.95) 40%, rgba(26,26,26,.55) 100%);
+    }
+
+    .page-banner-body {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-banner-body h1 {
+      font-size: 52px;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .page-banner-body h1 em {
+      color: var(--orange);
+      font-style: normal;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 10px;
+    }
+
+    .breadcrumb a {
+      color: #aaa;
+      transition: color .2s;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--orange);
+    }
+
+    .breadcrumb i {
+      font-size: 10px;
+      color: var(--orange);
+    }
+
+    .breadcrumb span {
+      color: var(--orange);
+    }
+
+    /* ===== STORY SECTION ===== */
+    .story {
+      padding: 110px 0;
+      overflow: hidden;
+    }
+
+    .story .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .story-h2 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--dark);
+      margin-bottom: 18px;
+    }
+
+    .story-p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .story-vis {
+      position: relative;
+    }
+
+    .story-main-img {
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-badge {
+      position: absolute;
+      top: 40px;
+      right: -24px;
+      background: var(--orange);
+      color: #fff;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .story-badge span {
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .story-badge small {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* ===== MISSION & VISION ===== */
+    .mv-section {
+      background: var(--dark);
+      padding: 100px 0;
+    }
+
+    .mv-hd {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .mv-hd .lbl {
+      justify-content: center;
+    }
+
+    .mv-hd h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .mv-card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.07);
+      border-top: 4px solid var(--orange);
+      padding: 48px 40px;
+      transition: background .25s;
+    }
+
+    .mv-card:hover {
+      background: rgba(255,255,255,.08);
+    }
+
+    .mv-card-icon {
+      width: 60px;
+      height: 60px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 26px;
+      margin-bottom: 24px;
+    }
+
+    .mv-card h3 {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .mv-card p {
+      font-size: 14px;
+      color: #999;
+      line-height: 1.9;
+    }
+
+    /* ===== CORE VALUES ===== */
+    .values {
+      padding: 110px 0;
+      background: var(--light);
+    }
+
+    .values-hd {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .values-hd .lbl {
+      justify-content: center;
+    }
+
+    .values-hd h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .val-card {
+      background: #fff;
+      padding: 40px 32px;
+      border-bottom: 4px solid transparent;
+      transition: border-color .25s, box-shadow .25s, transform .25s;
+    }
+
+    .val-card:hover {
+      border-bottom-color: var(--orange);
+      box-shadow: 0 16px 40px rgba(0,0,0,.09);
+      transform: translateY(-4px);
+    }
+
+    .val-icon {
+      width: 56px;
+      height: 56px;
+      background: #FFF3E9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--orange);
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .val-card h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .val-card p {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.85;
+    }
+
+    /* ===== INDUSTRIES ===== */
+    .industries {
+      padding: 110px 0;
+    }
+
+    .industries-hd {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .industries-hd .lbl {
+      justify-content: center;
+    }
+
+    .industries-hd h2 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--dark);
+    }
+
+    .ind-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: var(--border);
+    }
+
+    .ind-card {
+      background: #fff;
+      padding: 40px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background .25s;
+    }
+
+    .ind-card:hover {
+      background: #FFF8F3;
+    }
+
+    .ind-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--orange);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 22px;
+    }
+
+    .ind-card h4 {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--dark);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .ind-card p {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    /* ===== PAGE-SPECIFIC RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .story-badge { right: 0; }
+    }
+
+    @media (max-width: 768px) {
+      .page-banner { height: 300px; }
+
+      .page-banner-body h1 { font-size: 36px; }
+
+      .story { padding: 72px 0 100px; }
+
+      .story .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .story-vis { order: -1; }
+
+      .story-main-img { height: 360px; }
+
+      .story-badge { right: 12px; top: 12px; }
+
+      .story-h2 { font-size: 30px; }
+
+      .mv-section { padding: 72px 0; }
+
+      .mv-hd h2 { font-size: 30px; }
+
+      .mv-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .mv-card { padding: 36px 28px; }
+
+      .values { padding: 72px 0; }
+
+      .values-hd h2 { font-size: 30px; }
+
+      .values-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+      }
+
+      .industries { padding: 72px 0; }
+
+      .industries-hd h2 { font-size: 30px; }
+
+      .ind-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .page-banner { height: 240px; }
+
+      .page-banner-body h1 { font-size: 26px; }
+
+      .story { padding: 56px 0 80px; }
+
+      .story-h2 { font-size: 24px; }
+
+      .story-main-img { height: 240px; }
+
+      .story-badge {
+        width: 80px;
+        height: 80px;
+      }
+
+      .story-badge span { font-size: 22px; }
+
+      .mv-hd h2 { font-size: 24px; }
+
+      .values-hd h2 { font-size: 24px; }
+
+      .values-grid { grid-template-columns: 1fr; }
+
+      .industries-hd h2 { font-size: 24px; }
+
+      .ind-grid { grid-template-columns: 1fr; }
+
+      .ind-card { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-l">
+      <span class="tb-item"><i class="ph ph-map-pin"></i> Nita Avenue, Del Judor, eMalahleni, Witbank, 1045</span>
+      <span class="tb-item"><i class="ph ph-clock"></i> Mon – Fri: 8:00am – 5:00pm</span>
+    </div>
+    <div class="topbar-r">
+      <span class="tb-item"><i class="ph ph-envelope"></i> info@geomapping.co.za</span>
+      <div class="tb-soc">
+        <a href="#"><i class="ph ph-facebook-logo"></i></a>
+        <a href="#"><i class="ph ph-twitter-logo"></i></a>
+        <a href="#"><i class="ph ph-instagram-logo"></i></a>
+        <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <div class="logo-box"><i class="ph ph-map-trifold"></i></div>
+      GEOMAPPING
+    </a>
+    <nav>
+      <a class="nav-a" href="index.html">Home</a>
+      <div class="nav-drop-wrap">
+        <a class="nav-a" href="index.html#services">Services <i class="ph ph-caret-down"></i></a>
+        <div class="nav-dropdown">
+          <a href="msp.html">Mining Surveying &amp; Planning</a>
+          <a href="index.html#services">Aerial Survey &amp; GIS</a>
+          <a href="index.html#services">Engineering &amp; Construction Survey</a>
+          <a href="index.html#services">Aerial Security Solutions</a>
+          <a href="index.html#services">Community Programs</a>
+        </div>
+      </div>
+      <a class="nav-a active" href="about.html">About</a>
+      <a class="nav-a" href="index.html#projects">Projects</a>
+      <a class="nav-a" href="index.html#blog">News <i class="ph ph-caret-down"></i></a>
+      <a class="nav-a" href="#">Contact</a>
+    </nav>
+    <div class="hdr-right">
+      <div class="hdr-phone">
+        <div class="hdr-ph-icon"><i class="ph ph-phone"></i></div>
+        <div class="hdr-ph-text">
+          <small>Call Anytime</small>
+          <strong>+27 (0)72 944 5830</strong>
+        </div>
+      </div>
+      <a href="#" class="btn-fill">Get In Touch</a>
+      <button class="hdr-search"><i class="ph ph-magnifying-glass"></i></button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== MOBILE NAV ===== -->
+<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+  <a href="index.html"><i class="ph ph-house"></i> Home</a>
+  <div class="mob-drop-wrap">
+    <a href="index.html#services" class="mob-drop-toggle"><span><i class="ph ph-hard-hat"></i> Services</span><i class="ph ph-caret-down mob-drop-caret"></i></a>
+    <div class="mob-dropdown">
+      <a href="msp.html">Mining Surveying &amp; Planning</a>
+      <a href="index.html#services">Aerial Survey &amp; GIS</a>
+      <a href="index.html#services">Engineering &amp; Construction Survey</a>
+      <a href="index.html#services">Aerial Security Solutions</a>
+      <a href="index.html#services">Community Programs</a>
+    </div>
+  </div>
+  <a href="about.html" class="active"><i class="ph ph-info"></i> About</a>
+  <a href="index.html#projects"><i class="ph ph-map-trifold"></i> Projects</a>
+  <a href="index.html#blog"><i class="ph ph-newspaper"></i> News</a>
+  <a href="#"><i class="ph ph-envelope"></i> Contact</a>
+</nav>
+
+<!-- ===== PAGE BANNER ===== -->
+<section class="page-banner">
+  <img src="images/pexels-kokorevas-20178416.jpg" alt="GeoMapping aerial survey operations" class="page-banner-bg">
+  <div class="page-banner-ov"></div>
+  <div class="container">
+    <div class="page-banner-body">
+      <div class="lbl">Who We Are</div>
+      <h1>About <em>GeoMapping</em></h1>
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <i class="ph ph-caret-right"></i>
+        <span>About Us</span>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMPANY STORY ===== -->
+<section class="story">
+  <div class="container">
+    <div>
+      <div class="lbl">Our Story</div>
+      <h2 class="story-h2">South Africa's Leading<br>Geospatial Solutions Provider</h2>
+      <p class="story-p">GeoMapping Pty Ltd is a South African geospatial solutions company committed to delivering precise, reliable, and actionable geospatial data that supports informed decision-making and successful project outcomes for every client we serve.</p>
+      <p class="story-p">Operating across the African continent, we bring together aerial surveying, GIS, LiDAR, Thermal, UAV/drone services, and conventional mine surveying under one expert team — backed by over five years of industry experience and a fully SACAA-certified workforce.</p>
+      <ul class="about-checks">
+        <li>
+          <div class="check-dot"><i class="ph ph-check"></i></div>
+          SACAA-certified team for all aerial and drone operations
+        </li>
+        <li>
+          <div class="check-dot"><i class="ph ph-check"></i></div>
+          Two branch offices — Mpumalanga and KwaZulu-Natal
+        </li>
+        <li>
+          <div class="check-dot"><i class="ph ph-check"></i></div>
+          Serving clients across South Africa and the broader African continent
+        </li>
+      </ul>
+      <div class="about-foot">
+        <div class="about-ph-box">
+          <div class="about-ph-ic"><i class="ph ph-phone"></i></div>
+          <div>
+            <small>Call Anytime</small>
+            <strong>+27 (0)72 944 5830</strong>
+          </div>
+        </div>
+        <a href="index.html#services" class="btn-fill">Our Services <i class="ph ph-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="story-vis">
+      <img src="images/pexels-davidelocatelli-2383650.jpg" alt="GeoMapping survey team at work" class="story-main-img">
+      <div class="story-badge">
+        <span>5+</span>
+        <small>Years<br>Experience</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MISSION & VISION ===== -->
+<section class="mv-section">
+  <div class="container">
+    <div class="mv-hd">
+      <div class="lbl">Our Direction</div>
+      <h2>Mission &amp; Vision</h2>
+    </div>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-card-icon"><i class="ph ph-target"></i></div>
+        <h3>Our Mission</h3>
+        <p>To deliver precise, reliable, and actionable geospatial data that supports informed decision-making and successful project outcomes for every client we serve across South Africa and the African continent.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-card-icon"><i class="ph ph-eye"></i></div>
+        <h3>Our Vision</h3>
+        <p>To become a leading provider of integrated geospatial, survey, LiDAR, and mine solutions in Africa — recognised for technical excellence, reliability, and the meaningful impact our work creates for our clients and communities.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CORE VALUES ===== -->
+<section class="values">
+  <div class="container">
+    <div class="values-hd">
+      <div class="lbl">What Drives Us</div>
+      <h2>Our Core Values</h2>
+    </div>
+    <div class="values-grid">
+      <div class="val-card">
+        <div class="val-icon"><i class="ph ph-medal"></i></div>
+        <h4>Excellence</h4>
+        <p>We hold ourselves to the highest professional standards in every survey, mapping project, and geospatial deliverable. Precision is not optional — it is our baseline commitment to every client.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ph ph-lightbulb"></i></div>
+        <h4>Innovation</h4>
+        <p>We embrace emerging technologies — LiDAR, advanced drone intelligence, and GIS analytics — to continuously advance what is possible in geospatial data capture and analysis.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ph ph-shield-check"></i></div>
+        <h4>Integrity</h4>
+        <p>Honesty and transparency underpin every client relationship, report, and deliverable we produce. We stand behind our data, our timelines, and our commitments — always.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ph ph-users-three"></i></div>
+        <h4>Client Focus</h4>
+        <p>Our clients' project success is our success. We listen carefully, adapt to unique requirements, and deliver solutions tailored to each brief — on time and within scope.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ph ph-share-network"></i></div>
+        <h4>Collaboration</h4>
+        <p>We work as genuine partners with clients, sub-contractors, and communities — combining expertise and perspective to deliver outcomes none of us could achieve working alone.</p>
+      </div>
+      <div class="val-card">
+        <div class="val-icon"><i class="ph ph-leaf"></i></div>
+        <h4>Sustainability</h4>
+        <p>We operate with environmental responsibility, helping clients make informed land and resource decisions that balance business objectives with long-term environmental stewardship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INDUSTRIES WE SERVE ===== -->
+<section class="industries">
+  <div class="container">
+    <div class="industries-hd">
+      <div class="lbl">Who We Serve</div>
+      <h2>Industries We Support</h2>
+    </div>
+    <div class="ind-grid">
+      <div class="ind-card">
+        <div class="ind-icon"><i class="ph ph-hard-hat"></i></div>
+        <h4>Mining &amp; Security</h4>
+        <p>Underground and open-cast mine surveying, stockpile volume calculations, mine planning, and aerial security surveillance for mining operations and critical sites.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon"><i class="ph ph-bank"></i></div>
+        <h4>Government &amp; Municipal</h4>
+        <p>Cadastral surveys, topographic mapping, GIS data layers, and aerial inspection services for municipalities, government departments, and public infrastructure authorities.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon"><i class="ph ph-ruler"></i></div>
+        <h4>Engineering &amp; Construction</h4>
+        <p>Setting-out surveys, as-built documentation, deformation monitoring, and construction progress mapping for civil engineering, infrastructure, and commercial building projects.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon"><i class="ph ph-truck"></i></div>
+        <h4>Transportation &amp; Logistics</h4>
+        <p>Road and rail alignment surveys, route corridor GIS analysis, and infrastructure condition mapping to support transport network planning and maintenance programmes.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon"><i class="ph ph-leaf"></i></div>
+        <h4>Environmental Management</h4>
+        <p>Land cover mapping, environmental impact assessments, vegetation analysis with Thermal and LiDAR sensors, wetland delineation, and biodiversity monitoring surveys.</p>
+      </div>
+      <div class="ind-card">
+        <div class="ind-icon"><i class="ph ph-map-trifold"></i></div>
+        <h4>Agriculture &amp; Land Management</h4>
+        <p>Precision agriculture drone mapping, boundary and cadastral surveys, NDVI crop analysis, and land use planning to support modern farm and estate management.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats">
+  <div class="container">
+    <div class="stat"><div class="stat-n">5+</div><div class="stat-d">Years of Experience</div></div>
+    <div class="stat"><div class="stat-n">SACAA</div><div class="stat-d">Certified Operations</div></div>
+    <div class="stat"><div class="stat-n">2</div><div class="stat-d">Branch Offices</div></div>
+    <div class="stat"><div class="stat-n">100%</div><div class="stat-d">Precision Guaranteed</div></div>
+  </div>
+</section>
+
+<!-- ===== CTA BANNER ===== -->
+<section class="cta-ban">
+  <div class="cta-ban-bg">
+    <img src="images/pexels-iwashere-15109992.jpg" alt="GeoMapping field operations">
+  </div>
+  <div class="cta-ban-ov"></div>
+  <div class="container cta-ban-inner">
+    <div class="lbl">Get Started</div>
+    <h2>Your Survey <em>Starts Here</em></h2>
+    <a href="#" class="btn-fill" style="font-size:12px;padding:18px 40px;">
+      Get In Touch <i class="ph ph-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="ftr-brand">
+          <a href="index.html" class="logo">
+            <div class="logo-box"><i class="ph ph-map-trifold"></i></div>
+            GEOMAPPING
+          </a>
+          <p>GeoMapping Pty Ltd is the top provider of advanced Mining Surveying, Planning, and Geospatial solutions in South Africa. SACAA-certified and backed by over five years of industry experience.</p>
+          <div class="ftr-soc">
+            <a href="#"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#"><i class="ph ph-twitter-logo"></i></a>
+            <a href="#"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#"><i class="ph ph-linkedin-logo"></i></a>
+            <a href="#"><i class="ph ph-youtube-logo"></i></a>
+          </div>
+        </div>
+        <div class="ftr-col">
+          <h4>Quick Links</h4>
+          <ul class="ftr-links">
+            <li><a href="index.html"><i class="ph ph-caret-right"></i> Home</a></li>
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> Our Services</a></li>
+            <li><a href="about.html"><i class="ph ph-caret-right"></i> About Us</a></li>
+            <li><a href="index.html#projects"><i class="ph ph-caret-right"></i> Recent Projects</a></li>
+            <li><a href="index.html#blog"><i class="ph ph-caret-right"></i> News &amp; Blog</a></li>
+            <li><a href="#"><i class="ph ph-caret-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="ftr-col">
+          <h4>Services</h4>
+          <ul class="ftr-links">
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> Mining Surveying &amp; Planning</a></li>
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> Aerial Survey &amp; GIS</a></li>
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> Engineering Survey</a></li>
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> Aerial Security Solutions</a></li>
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> Community Programs</a></li>
+            <li><a href="index.html#services"><i class="ph ph-caret-right"></i> UAV / Drone Services</a></li>
+          </ul>
+        </div>
+        <div class="ftr-col">
+          <h4>Contact Info</h4>
+          <ul class="ftr-contact">
+            <li>
+              <i class="ph ph-map-pin"></i>
+              <span><strong style="color:#bbb;">Mpumalanga:</strong><br>Nita Ave, Del Judor, eMalahleni, 1045<br><strong style="color:#bbb;">KwaZulu-Natal:</strong><br>1 Village Way, Sunningdale, Durban 4000</span>
+            </li>
+            <li>
+              <i class="ph ph-phone"></i>
+              <span>Office: +27 (0)13 880 2324<br>Calls &amp; WhatsApp: +27 (0)72 944 5830</span>
+            </li>
+            <li>
+              <i class="ph ph-envelope"></i>
+              <span>info@geomapping.co.za</span>
+            </li>
+            <li>
+              <i class="ph ph-globe"></i>
+              <span>www.geomapping.co.za</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bot">
+      <span>&copy; 2024 <a href="index.html">GeoMapping Pty Ltd</a>. All rights reserved. Website powered by APPLISUM.</span>
+      <div class="ftr-bot-lnks">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Hamburger menu */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobile-nav');
+
+  hamburger.addEventListener('click', () => {
+    const isOpen = mobileNav.classList.toggle('open');
+    hamburger.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-expanded', isOpen);
+    document.body.style.overflow = isOpen ? 'hidden' : '';
+  });
+
+  /* Close drawer when a link is tapped (skip the sub-menu toggle itself) */
+  mobileNav.querySelectorAll('a:not(.mob-drop-toggle)').forEach(a => {
+    a.addEventListener('click', () => {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  /* Mobile services sub-menu toggle */
+  mobileNav.querySelectorAll('.mob-drop-toggle').forEach(toggle => {
+    toggle.addEventListener('click', e => {
+      e.preventDefault();
+      toggle.closest('.mob-drop-wrap').classList.toggle('open');
+    });
+  });
+
+  document.addEventListener('click', e => {
+    if (mobileNav.classList.contains('open') &&
+        !hamburger.contains(e.target) &&
+        !mobileNav.contains(e.target)) {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      mobileNav.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+  });
+</script>
+
+</body>
+</html>
